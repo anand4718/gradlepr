@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Registration Page</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f2f2f2;
+          padding: 20px;
+        }
+        .container {
+          max-width: 500px;
+          margin: auto;
+          background-color: #fff;
+          padding: 20px;
+          border-radius: 8px;
+          box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+          text-align: center;
+        }
+        input[type=text], input[type=password], input[type=email], input[type=tel] {
+          width: 100%;
+          padding: 10px;
+          margin: 8px 0 16px 0;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        }
+        button {
+          width: 100%;
+          padding: 12px;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+        }
+        button:hover {
+          background-color: #45a049;
+        }
+        .details {
+          margin-top: 20px;
+        }
+        .details h3 {
+          margin-bottom: 10px;
+        }
+        .details p {
+          margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="registrationForm">
+    <h2>Register</h2>
+    <form id="regForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<div class="container" id="userDetails" style="display:none;">
+    <h2>Logged in User Details</h2>
+    <div class="details" id="detailsContainer">
+        <!-- User details will appear here -->
+    </div>
+    <button onclick="restart()">Register Another User</button>
+</div>
+
+<script>
+    const form = document.getElementById('regForm');
+    const registrationDiv = document.getElementById('registrationForm');
+    const detailsDiv = document.getElementById('userDetails');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const phone = document.getElementById('phone').value;
+
+      // Show user details
+      const container = document.getElementById('detailsContainer');
+      container.innerHTML = `
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Password:</strong> ${password}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+      `;
+
+      // Hide registration form, show details
+      registrationDiv.style.display = 'none';
+      detailsDiv.style.display = 'block';
+
+      // Optionally, clear the form
+      form.reset();
+    });
+
+    function restart() {
+      // Hide details, show registration form
+      detailsDiv.style.display = 'none';
+      registrationDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
